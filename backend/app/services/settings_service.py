@@ -68,7 +68,8 @@ def update_settings(db: Session, update: AppSettingsUpdate) -> AppSettingsRespon
         m["chat_retention_days"] = update.chat_retention_days
     if update.audit_logging_enabled is not None:
         m["audit_logging_enabled"] = update.audit_logging_enabled
-    if update.active_connection_id is not None:
+    # Important: allow explicit null to clear active connection on logout.
+    if "active_connection_id" in update.model_fields_set:
         m["active_connection_id"] = update.active_connection_id
     _set(db, "app", m)
     return get_settings_response(db)

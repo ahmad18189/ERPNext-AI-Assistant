@@ -41,11 +41,15 @@ export function Sidebar() {
     onSuccess: () => qc.invalidateQueries({ queryKey: ["settings"] }),
   });
 
-  const switchLanguage = () => {
+  const switchLanguage = async () => {
     const nextLanguage = language === "ar" ? "en" : "ar";
     setLanguage(nextLanguage);
-    i18n.changeLanguage(nextLanguage);
-    saveLanguage.mutate(nextLanguage);
+    await i18n.changeLanguage(nextLanguage);
+    try {
+      await saveLanguage.mutateAsync(nextLanguage);
+    } finally {
+      window.location.reload();
+    }
   };
 
   const navBtn = (id: typeof view, label: string) => (

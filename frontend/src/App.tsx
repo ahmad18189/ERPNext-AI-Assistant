@@ -47,12 +47,13 @@ export default function App() {
     if (view === "settings") return <SettingsPage />;
     return <ChatWindow />;
   };
+  const showSidebar = Boolean(session?.active_connection_id);
 
   return (
     <div className="flex h-screen overflow-hidden bg-surface text-slate-100">
-      <Sidebar />
+      {showSidebar && <Sidebar />}
       <div className="flex flex-1 flex-col min-w-0">
-        <div className="relative flex flex-1 min-h-0 bg-gradient-to-br from-surface via-[#18181b] to-surface-light">
+        <div className="relative flex flex-1 min-h-0 bg-surface">
           {mainContent()}
           {view === "chat" && <ContextPanel />}
         </div>

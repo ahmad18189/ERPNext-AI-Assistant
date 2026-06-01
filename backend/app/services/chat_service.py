@@ -1,5 +1,6 @@
 import json
 import re
+from collections import Counter
 from datetime import date, datetime, timedelta
 
 from sqlalchemy.orm import Session
@@ -521,6 +522,27 @@ def _detect_income_expense_chart(message: str) -> bool:
         for word in ["expense", "expenses", "expence", "cost", "costs", "مصروف", "مصروفات", "تكلفة"]
     )
     return wants_chart and mentions_income and mentions_expense
+
+
+def _detect_chart_request(message: str) -> bool:
+    msg = message.lower()
+    return any(
+        word in msg
+        for word in [
+            "chart",
+            "graph",
+            "plot",
+            "visualize",
+            "visualise",
+            "in a chart",
+            "as chart",
+            "مخطط",
+            "رسم",
+            "رسم بياني",
+            "بياني",
+            "كشارت",
+        ]
+    )
 
 
 def _detect_supplier_invoice_analytics(message: str) -> tuple[str, bool] | None:
@@ -1483,6 +1505,86 @@ async def _fetch_generic_doctype_records(
     return rows, query_info
 
 
+def _build_generic_doctype_chart(
+    doctype: str, rows: list[dict], site_name: str | None, language: str
+) -> tuple[dict, dict] | None:
+    if not rows:
+        return None
+
+    chart_title = (
+        f"{_business_doctype_label(doctype, language)} - Chart View"
+        if language != "ar"
+        else f"{_business_doctype_label(doctype, language)} - عرض بياني"
+    )
+
+    # Attendance/business records are most useful when grouped by status.
+    status_values = [str(row.get("status") or "").strip() for row in rows if row.get("status")]
+    if status_values:
+        status_counts = Counter(status_values)
+        labels = list(status_counts.keys())
+        values = [status_counts[label] for label in labels]
+        chart = {
+            "chart_type": "bar",
+            "title": chart_title,
+            "data": {
+                "labels": labels,
+                "datasets": [
+                    {
+                        "label": "Count" if language != "ar" else "العدد",
+                        "data": values,
+                    }
+                ],
+            },
+        }
+        chart_query = {
+            "source": "ERPNext REST API",
+            "chart_strategy": "group_by_status",
+            "doctype": doctype,
+            "row_count": len(rows),
+            "site": site_name,
+        }
+        return chart, chart_query
+
+    # Fallback: chart counts by date-like field if status is not available.
+    date_fields = ["attendance_date", "posting_date", "transaction_date", "date", "creation"]
+    selected_date_field = next((field for field in date_fields if any(row.get(field) for row in rows)), None)
+    if not selected_date_field:
+        return None
+    normalized_dates = []
+    for row in rows:
+        value = row.get(selected_date_field)
+        if value is None:
+            continue
+        normalized_dates.append(str(value)[:10])
+    if not normalized_dates:
+        return None
+    date_counts = Counter(normalized_dates)
+    labels = sorted(date_counts.keys())
+    values = [date_counts[label] for label in labels]
+    chart = {
+        "chart_type": "line",
+        "title": chart_title,
+        "data": {
+            "labels": labels,
+            "datasets": [
+                {
+                    "label": "Records" if language != "ar" else "السجلات",
+                    "data": values,
+                }
+            ],
+        },
+    }
+    chart_query = {
+        "source": "ERPNext REST API",
+        "chart_strategy": "count_by_date",
+        "date_field": selected_date_field,
+        "doctype": doctype,
+        "row_count": len(rows),
+        "site": site_name,
+    }
+    return chart, chart_query
+
+
 def _format_generic_records_answer(
     doctype: str,
     rows: list[dict],
@@ -2226,6 +2328,18 @@ async def run_chat(
                 rows, query_info = await _fetch_generic_doctype_records(
                     client, doctype, fields, analysis_message
                 )
+                chart_requested = _detect_chart_request(analysis_message) or bool(ai_check.get("chart_requested"))
+                chart_payload = None
+                chart_query = None
+                if chart_requested:
+                    chart_result = _build_generic_doctype_chart(
+                        doctype,
+                        rows,
+                        connection.site_name if connection else None,
+                        language,
+                    )
+                    if chart_result:
+                        chart_payload, chart_query = chart_result
                 cleaned = _format_generic_records_answer(
                     doctype,
                     rows,
@@ -2239,6 +2353,15 @@ async def run_chat(
                 db.commit()
                 db.refresh(assistant_msg)
 
+                if chart_payload:
+                    db.add(
+                        GeneratedChart(
+                            message_id=assistant_msg.id,
+                            chart_type=chart_payload["chart_type"],
+                            title=chart_payload["title"],
+                            payload_json=json.dumps(chart_payload, default=str),
+                        )
+                    )
                 db.add(
                     GeneratedQuery(
                         message_id=assistant_msg.id,
@@ -2248,6 +2371,7 @@ async def run_chat(
                                 "query": query_info,
                                 "result_preview": rows[:20],
                                 "mapping_note": mapping_note,
+                                "chart": chart_query,
                             },
                             default=str,
                         ),
@@ -2271,6 +2395,7 @@ async def run_chat(
                     payload={"query": query_info, "source": "ERPNext REST API", "mapping_note": mapping_note},
                 )
 
+                chart_model = ChartPayload(**chart_payload) if chart_payload else None
                 msg_resp = MessageResponse(
                     id=assistant_msg.id,
                     chat_id=chat_id,
@@ -2278,10 +2403,17 @@ async def run_chat(
                     content=cleaned,
                     metadata_json=None,
                     created_at=assistant_msg.created_at,
-                    charts=[],
-                    queries=[{"query": query_info, "result": rows, "mapping_note": mapping_note}],
+                    charts=[chart_model.model_dump()] if chart_model else [],
+                    queries=[
+                        {
+                            "query": query_info,
+                            "result": rows,
+                            "mapping_note": mapping_note,
+                            "chart": chart_query,
+                        }
+                    ],
                 )
-                return ChatRunResponse(message=msg_resp, charts=[])
+                return ChatRunResponse(message=msg_resp, charts=[chart_model] if chart_model else [])
             except ERPNextClientError as e:
                 erp_data = json.dumps(
                     {

@@ -9,7 +9,7 @@ export function ProfileMenu() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const qc = useQueryClient();
-  const setView = useAppStore((s) => s.setView);
+  const resetForLogout = useAppStore((s) => s.resetForLogout);
   const language = useAppStore((s) => s.language);
 
   const { data: session } = useQuery({
@@ -20,9 +20,10 @@ export function ProfileMenu() {
   const logout = useMutation({
     mutationFn: () => api.post("/api/session/logout"),
     onSuccess: () => {
-      qc.invalidateQueries();
-      setView("wizard");
+      qc.clear();
+      resetForLogout();
       setOpen(false);
+      window.location.reload();
     },
   });
 

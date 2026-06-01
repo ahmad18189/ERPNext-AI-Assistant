@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
 from app.database import get_db
+from app.models.chat import Chat
 from app.models.connection import ERPConnection
 from app.schemas.settings import SessionResponse
 from app.services.settings_service import get_merged_settings, update_settings
@@ -42,7 +43,9 @@ def get_session(db: Session = Depends(get_db)):
 
 @router.post("/logout")
 def logout(db: Session = Depends(get_db)):
+    db.query(Chat).delete(synchronize_session=False)
     update_settings(db, AppSettingsUpdate(active_connection_id=None))
+    db.commit()
     return {"ok": True, "message": "Session cleared"}
 
 
