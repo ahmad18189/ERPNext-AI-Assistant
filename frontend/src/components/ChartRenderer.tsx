@@ -15,7 +15,7 @@ import {
 } from "recharts";
 import type { ChartPayload } from "@/api/client";
 
-const COLORS = ["#e94560", "#533483", "#0f3460", "#16a085", "#f39c12"];
+const COLORS = ["#2563eb", "#38bdf8", "#10b981", "#f59e0b", "#8b5cf6", "#ef4444"];
 
 export function ChartRenderer({ chart }: { chart: ChartPayload }) {
   const labels = chart.data?.labels || [];
@@ -36,9 +36,9 @@ export function ChartRenderer({ chart }: { chart: ChartPayload }) {
   if (chart.chart_type === "kpi") {
     const val = values[0] ?? 0;
     return (
-      <div className="rounded-lg bg-surface-card p-6 text-center">
-        <p className="text-sm text-gray-400">{chart.title}</p>
-        <p className="text-4xl font-bold text-accent mt-2">{val.toLocaleString()}</p>
+      <div className="rounded-2xl border border-border bg-surface-card p-6 text-center shadow-lg shadow-black/10">
+        <p className="text-sm text-slate-400">{chart.title}</p>
+        <p className="mt-2 text-4xl font-bold text-accent-muted">{val.toLocaleString()}</p>
       </div>
     );
   }
@@ -66,9 +66,9 @@ export function ChartRenderer({ chart }: { chart: ChartPayload }) {
       <div className="h-64 w-full">
         <ResponsiveContainer>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-            <XAxis dataKey="name" stroke="#888" />
-            <YAxis stroke="#888" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#243247" />
+            <XAxis dataKey="name" stroke="#94a3b8" />
+            <YAxis stroke="#94a3b8" />
             <Tooltip />
             {datasets.length > 0 ? (
               datasets.map((dataset, index) => (
@@ -81,7 +81,7 @@ export function ChartRenderer({ chart }: { chart: ChartPayload }) {
                 />
               ))
             ) : (
-              <Line type="monotone" dataKey="value" stroke="#e94560" strokeWidth={2} />
+              <Line type="monotone" dataKey="value" stroke="#2563eb" strokeWidth={2} />
             )}
             <Legend />
           </LineChart>
@@ -94,16 +94,16 @@ export function ChartRenderer({ chart }: { chart: ChartPayload }) {
     <div className="h-64 w-full">
       <ResponsiveContainer>
         <BarChart data={data}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-          <XAxis dataKey="name" stroke="#888" />
-          <YAxis stroke="#888" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#243247" />
+          <XAxis dataKey="name" stroke="#94a3b8" />
+          <YAxis stroke="#94a3b8" />
           <Tooltip />
           {datasets.length > 0 ? (
             datasets.map((dataset, index) => (
               <Bar key={dataset.label} dataKey={dataset.label} fill={COLORS[index % COLORS.length]} />
             ))
           ) : (
-            <Bar dataKey="value" fill="#e94560" />
+            <Bar dataKey="value" fill="#2563eb" />
           )}
           <Legend />
         </BarChart>

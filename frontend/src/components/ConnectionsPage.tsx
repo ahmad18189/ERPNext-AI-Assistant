@@ -55,12 +55,12 @@ export function ConnectionsPage() {
         error={syncError}
         onClose={() => setSyncDialogOpen(false)}
       />
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-bold">{t("connections.title")}</h2>
+      <div className="mb-6 flex items-center justify-between">
+        <h2 className="text-xl font-semibold tracking-tight text-slate-50">{t("connections.title")}</h2>
         <button
           type="button"
           onClick={() => setView("wizard")}
-          className="rounded bg-accent px-4 py-2 text-sm"
+          className="rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 hover:bg-accent-hover"
         >
           + {t("connections.add")}
         </button>
@@ -69,12 +69,12 @@ export function ConnectionsPage() {
         {connections.map((c) => (
           <div
             key={c.id}
-            className="rounded-lg border border-gray-800 bg-surface-light p-4 flex justify-between items-center"
+            className="flex items-center justify-between rounded-2xl border border-border bg-surface-light/85 p-4 shadow-lg shadow-black/10"
           >
             <div>
-              <p className="font-medium">{c.site_name}</p>
-              <p className="text-xs text-gray-500 ltr-mono">{c.site_url}</p>
-              <p className="text-xs mt-1">
+              <p className="font-medium text-slate-100">{c.site_name}</p>
+              <p className="ltr-mono text-xs text-slate-500">{c.site_url}</p>
+              <p className="mt-1 text-xs text-slate-400">
                 {c.erp_user || "—"} ·{" "}
                 {c.last_test_success ? "✓" : c.last_test_success === false ? "✗" : "?"}
                 {c.last_sync_at && ` · Sync: ${new Date(c.last_sync_at).toLocaleString()}`}
@@ -84,14 +84,14 @@ export function ConnectionsPage() {
               <button
                 type="button"
                 onClick={() => sync.mutate(c.id)}
-                className="rounded border border-gray-600 px-3 py-1 text-xs"
+                className="rounded-lg border border-border px-3 py-1.5 text-xs text-slate-200 hover:border-accent/50 hover:bg-surface-card"
               >
                 {t("connections.sync")}
               </button>
               <button
                 type="button"
                 onClick={() => activate.mutate(c.id)}
-                className="rounded bg-accent px-3 py-1 text-xs"
+                className="rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-white hover:bg-accent-hover"
               >
                 {t("connections.activate")}
               </button>

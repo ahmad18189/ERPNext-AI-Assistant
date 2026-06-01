@@ -4,8 +4,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        surface: { DEFAULT: "#1a1a2e", light: "#16213e", card: "#0f3460" },
-        accent: { DEFAULT: "#e94560", muted: "#533483" },
+        surface: {
+          DEFAULT: "#141414",
+          light: "#1b1b1b",
+          card: "#202020",
+          elevated: "#262626",
+        },
+        accent: {
+          DEFAULT: "#6e8cff",
+          hover: "#7d99ff",
+          muted: "#9fb2ff",
+          soft: "#3f4f8f",
+        },
+        border: {
+          DEFAULT: "#303030",
+          strong: "#3f3f46",
+        },
+        success: "#10b981",
+        warning: "#f59e0b",
+        danger: "#ef4444",
       },
     },
   },

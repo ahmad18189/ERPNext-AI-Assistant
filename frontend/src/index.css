@@ -7,8 +7,100 @@ html, body, #root {
   margin: 0;
 }
 
+body {
+  background:
+    radial-gradient(circle at top left, rgba(110, 140, 255, 0.10), transparent 32rem),
+    linear-gradient(135deg, #141414 0%, #18181b 48%, #1b1b1b 100%);
+  color: #e8e8e8;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(110, 140, 255, 0.32);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border: 2px solid #141414;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
+}
+
+input,
+select,
+textarea {
+  color: #e8e8e8;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(110, 140, 255, 0.16);
+}
+
+select option {
+  background: #1b1b1b;
+  color: #e8e8e8;
+}
+
+button {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 120ms ease, box-shadow 160ms ease;
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
 [dir="rtl"] .rtl-flip {
   flex-direction: row-reverse;
+}
+
+[dir="rtl"] body {
+  font-family: "Segoe UI", Tahoma, Arial, ui-sans-serif, system-ui, sans-serif;
+}
+
+[dir="rtl"] .chat-markdown {
+  line-height: 1.95;
+}
+
+[dir="rtl"] .chat-markdown ul,
+[dir="rtl"] .chat-markdown ol {
+  padding-right: 1.25rem;
+  padding-left: 0;
+}
+
+[dir="rtl"] .chat-markdown table {
+  direction: rtl;
+}
+
+[dir="rtl"] .chat-markdown pre,
+[dir="rtl"] .chat-markdown code,
+[dir="rtl"] .ltr-mono {
+  direction: ltr;
+  text-align: left;
 }
 
 .ltr-mono {
@@ -18,29 +110,51 @@ html, body, #root {
 
 .chat-markdown table {
   width: 100%;
-  border-collapse: collapse;
-  margin: 0.75rem 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1rem 0;
   font-size: 0.875rem;
+  overflow: hidden;
 }
 
 .chat-markdown th,
 .chat-markdown td {
-  border: 1px solid #334155;
-  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid rgba(63, 63, 70, 0.9);
+  padding: 0.65rem 0.8rem;
   text-align: start;
 }
 
 .chat-markdown th {
-  background: #16213e;
+  background: rgba(24, 24, 27, 0.94);
+  color: #d4d4d8;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .chat-markdown tr:nth-child(even) td {
-  background: rgba(15, 52, 96, 0.35);
+  background: rgba(39, 39, 42, 0.42);
+}
+
+.chat-markdown tr:hover td {
+  background: rgba(110, 140, 255, 0.10);
 }
 
 .chat-markdown pre,
 .chat-markdown code {
   direction: ltr;
   unicode-bidi: embed;
+}
+
+.chat-markdown h2,
+.chat-markdown h3 {
+  color: #f8fafc;
+  letter-spacing: -0.01em;
+}
+
+.chat-markdown strong {
+  color: #f8fafc;
+}
+
+.chat-markdown a {
+  color: #9fb2ff;
 }

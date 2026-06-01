@@ -31,11 +31,11 @@ function TechnicalDetails({ queries }: { queries?: Record<string, unknown>[] }) 
   if (!queries?.length) return null;
 
   return (
-    <details className="mt-4 rounded-lg border border-gray-700 bg-surface/60 p-3 text-xs text-gray-300">
-      <summary className="cursor-pointer select-none font-medium text-gray-200">
+    <details className="mt-4 rounded-xl border border-border bg-surface/70 p-3 text-xs text-slate-300">
+      <summary className="cursor-pointer select-none font-medium text-slate-200">
         Technical details
       </summary>
-      <pre className="mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded bg-black/20 p-3 ltr-mono">
+      <pre className="ltr-mono mt-3 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg border border-border/70 bg-black/20 p-3 text-slate-400">
         {JSON.stringify(queries, null, 2)}
       </pre>
     </details>
@@ -179,15 +179,15 @@ export function ChatWindow() {
 
   return (
     <main className="flex flex-1 flex-col">
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
+      <div className="flex-1 space-y-5 overflow-y-auto p-5">
         {isLoading && <p>{t("common.loading")}</p>}
         {chat?.messages.map((m) => (
           <div
             key={m.id}
-            className={`max-w-3xl rounded-lg px-4 py-3 ${
+            className={`max-w-3xl rounded-2xl border px-5 py-4 shadow-lg shadow-black/10 ${
               m.role === "user"
-                ? "ms-auto bg-accent/20"
-                : "me-auto bg-surface-card"
+                ? "ms-auto border-accent/20 bg-accent/12 text-slate-100"
+                : "me-auto border-border bg-surface-card/95 text-slate-100"
             }`}
           >
             <ReactMarkdown
@@ -206,12 +206,15 @@ export function ChatWindow() {
           </div>
         ))}
         {send.isPending && (
-          <p className="text-gray-400 text-sm">{t("chat.thinking")}</p>
+          <div className="me-auto inline-flex items-center gap-2 rounded-full border border-border bg-surface-card px-4 py-2 text-sm text-slate-400">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-accent-muted" />
+            {t("chat.thinking")}
+          </div>
         )}
         <div ref={bottomRef} />
       </div>
       <form
-        className="border-t border-gray-800 p-4 flex items-end gap-2"
+        className="flex items-end gap-3 border-t border-border bg-surface-light/80 p-4 backdrop-blur"
         onSubmit={(e) => {
           e.preventDefault();
           if (input.trim()) send.mutate(input.trim());
@@ -229,13 +232,13 @@ export function ChatWindow() {
           }}
           placeholder={t("chat.placeholder")}
           rows={1}
-          className="max-h-44 min-h-[42px] flex-1 resize-none overflow-y-auto rounded-lg border border-gray-700 bg-surface px-4 py-2 text-sm leading-6"
+          className="max-h-44 min-h-[46px] flex-1 resize-none overflow-y-auto rounded-2xl border border-border bg-surface px-4 py-2.5 text-sm leading-6 text-slate-100 placeholder:text-slate-500"
           disabled={send.isPending}
         />
         <button
           type="submit"
           disabled={send.isPending || !input.trim()}
-          className="rounded-lg bg-accent px-6 py-2 text-sm font-medium disabled:opacity-50"
+          className="rounded-2xl bg-accent px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-950/30 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
           {t("chat.send")}
         </button>

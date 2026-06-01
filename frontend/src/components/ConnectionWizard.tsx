@@ -65,13 +65,13 @@ export function ConnectionWizard() {
   });
 
   const field = (key: keyof typeof form, label: string, type = "text") => (
-    <label className="block mb-4">
-      <span className="text-sm text-gray-400">{label}</span>
+    <label className="mb-4 block">
+      <span className="text-sm font-medium text-slate-400">{label}</span>
       <input
         type={type}
         value={form[key]}
         onChange={(e) => setForm({ ...form, [key]: e.target.value })}
-        className="mt-1 w-full rounded border border-gray-700 bg-surface px-3 py-2 ltr-mono text-sm"
+        className="ltr-mono mt-1 w-full rounded-xl border border-border bg-surface px-3 py-2.5 text-sm text-slate-100"
       />
     </label>
   );
@@ -89,9 +89,9 @@ export function ConnectionWizard() {
           setView("chat");
         }}
       />
-      <div className="w-full max-w-md rounded-xl border border-gray-800 bg-surface-light p-8">
-        <h2 className="text-xl font-bold mb-1">{t("wizard.title")}</h2>
-        <p className="text-sm text-gray-400 mb-6">{t("wizard.subtitle")}</p>
+      <div className="w-full max-w-md rounded-2xl border border-border bg-surface-light/90 p-8 shadow-2xl shadow-black/30 backdrop-blur">
+        <h2 className="mb-1 text-xl font-semibold tracking-tight text-slate-50">{t("wizard.title")}</h2>
+        <p className="mb-6 text-sm text-slate-400">{t("wizard.subtitle")}</p>
         {field("site_name", t("wizard.siteName"))}
         {field("site_url", t("wizard.siteUrl"))}
         {field("api_key", t("wizard.apiKey"))}
@@ -99,7 +99,7 @@ export function ConnectionWizard() {
         {testResult && (
           <div
             className={`mb-4 rounded p-3 text-sm ${
-              testResult.success ? "bg-green-900/40 text-green-300" : "bg-red-900/40 text-red-300"
+              testResult.success ? "border border-emerald-400/20 bg-emerald-500/10 text-emerald-200" : "border border-red-400/20 bg-red-500/10 text-red-200"
             }`}
           >
             {testResult.success ? t("wizard.success") : t("wizard.failure")}: {testResult.message}
@@ -110,7 +110,7 @@ export function ConnectionWizard() {
             type="button"
             onClick={() => test.mutate()}
             disabled={test.isPending}
-            className="flex-1 rounded border border-gray-600 py-2 text-sm hover:bg-surface-card"
+            className="flex-1 rounded-xl border border-border py-2.5 text-sm font-medium text-slate-200 hover:border-accent/50 hover:bg-surface-card"
           >
             {test.isPending ? t("wizard.testing") : t("wizard.test")}
           </button>
@@ -118,7 +118,7 @@ export function ConnectionWizard() {
             type="button"
             onClick={() => save.mutate()}
             disabled={save.isPending || !form.site_url}
-            className="flex-1 rounded bg-accent py-2 text-sm font-medium"
+            className="flex-1 rounded-xl bg-accent py-2.5 text-sm font-semibold text-white hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t("wizard.save")}
           </button>

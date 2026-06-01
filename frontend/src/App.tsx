@@ -49,10 +49,10 @@ export default function App() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="flex h-screen overflow-hidden bg-surface text-slate-100">
       <Sidebar />
       <div className="flex flex-1 flex-col min-w-0">
-        <div className="flex flex-1 min-h-0">
+        <div className="relative flex flex-1 min-h-0 bg-gradient-to-br from-surface via-[#18181b] to-surface-light">
           {mainContent()}
           {view === "chat" && <ContextPanel />}
         </div>
