@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+[dir="rtl"] .rtl-flip {
+  flex-direction: row-reverse;
+}
+
+.ltr-mono {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.chat-markdown table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+}
+
+.chat-markdown th,
+.chat-markdown td {
+  border: 1px solid #334155;
+  padding: 0.5rem 0.75rem;
+  text-align: start;
+}
+
+.chat-markdown th {
+  background: #16213e;
+  font-weight: 600;
+}
+
+.chat-markdown tr:nth-child(even) td {
+  background: rgba(15, 52, 96, 0.35);
+}
+
+.chat-markdown pre,
+.chat-markdown code {
+  direction: ltr;
+  unicode-bidi: embed;
+}

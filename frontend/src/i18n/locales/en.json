@@ -1,0 +1,101 @@
+{
+  "app": { "title": "ERPNext AI Assistant" },
+  "nav": {
+    "newChat": "New Chat",
+    "chats": "Chats",
+    "connections": "ERP Connections",
+    "settings": "Settings",
+    "searchChats": "Search chats..."
+  },
+  "chat": {
+    "placeholder": "Ask about your ERP data...",
+    "send": "Send",
+    "empty": "Start a conversation about your ERPNext data.",
+    "thinking": "Thinking..."
+  },
+  "wizard": {
+    "title": "Connect ERPNext",
+    "subtitle": "Enter your site details and API credentials.",
+    "siteName": "Site Name",
+    "siteUrl": "Site URL",
+    "apiKey": "API Key",
+    "apiSecret": "API Secret",
+    "test": "Test Connection",
+    "save": "Save Connection",
+    "testing": "Testing...",
+    "success": "Connection successful",
+    "failure": "Connection failed"
+  },
+  "connections": {
+    "title": "ERP Connections",
+    "sync": "Sync Metadata",
+    "activate": "Use Site",
+    "add": "Add Connection"
+  },
+  "sync": {
+    "title": "ERPNext Sync Status",
+    "saving": "Saving connection...",
+    "testing": "Testing ERPNext authentication...",
+    "activating": "Selecting this ERP site...",
+    "fetching": "Fetching ERPNext metadata...",
+    "fetchingHint": "Reading DocTypes, Reports, Dashboards, Workspaces, and Print Formats. ERP transactional data is not stored locally.",
+    "success": "Metadata sync completed",
+    "failed": "Sync failed",
+    "close": "Close",
+    "goToChat": "Continue to Chat",
+    "counts": "Fetched metadata",
+    "doctype": "DocTypes",
+    "report": "Reports",
+    "dashboard": "Dashboards",
+    "workspace": "Workspaces",
+    "print_format": "Print Formats"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "provider": "AI Provider",
+    "model": "Model",
+    "temperature": "Temperature",
+    "maxTokens": "Max Tokens",
+    "writeMode": "Write Mode",
+    "writeModeHint": "Administrator only. Requires explicit approval for each write.",
+    "readOnly": "Read Only (default)",
+    "audit": "Audit Logging",
+    "retention": "Chat Retention (days)",
+    "testProvider": "Test AI Provider",
+    "providerReady": "AI provider connected",
+    "providerFailed": "AI provider failed",
+    "ollamaUrl": "Ollama URL",
+    "apiBaseUrl": "API Base URL",
+    "apiKey": "API Key",
+    "saveProvider": "Save AI Settings"
+  },
+  "profile": {
+    "title": "Profile",
+    "user": "ERP User",
+    "site": "Active Site",
+    "permissions": "Permissions",
+    "lastSync": "Last Metadata Sync",
+    "logout": "Disconnect / Logout"
+  },
+  "context": {
+    "title": "Context",
+    "site": "ERP Site",
+    "doctype": "DocType",
+    "report": "Report",
+    "provider": "AI Provider",
+    "none": "—"
+  },
+  "actions": {
+    "approve": "Approve",
+    "reject": "Reject",
+    "confirmWrite": "Confirm ERP Action"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "error": "Error"
+  }
+}
